@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="Connecte ChatGPT à Roblox Studio avec Blox-GPT. Envoie et vérifie tes scripts Luau avant de les tester localement.">
+  <title>Blox-GPT — ChatGPT × Roblox Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-glow page-glow-top" aria-hidden="true"></div>
+  <div class="page-glow page-glow-bottom" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Blox-GPT, accueil">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 3.5 28 10v12L16 28.5 4 22V10L16 3.5Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="m11 20 5-10 5 10m-8-3h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>BLOX<span class="brand-muted">-GPT</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#features">Fonctionnalités</a>
+      <a href="#how-it-works">Installation</a>
+      <a href="#security">Sécurité</a>
+    </nav>
+    <a class="header-download" href="blox-gpt.zip" download>
+      Télécharger <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> TON ASSISTANT, DIRECTEMENT DANS STUDIO</div>
+        <h1>De l’idée au jeu.<br><span class="gradient-text">Sans changer d’onglet.</span></h1>
+        <p class="hero-lede">Relie ChatGPT à Roblox Studio. Envoie tes scripts Luau en un clic, vérifie-les dans Studio, puis lance ton test quand tu es prêt.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="blox-gpt.zip" download>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v9m0 0 3.5-3.5M10 11.5 6.5 8M3.5 13.5v3h13v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Télécharger Blox-GPT <span class="button-version">v1.1</span>
+          </a>
+          <a class="button button-secondary" href="#how-it-works">Voir comment ça marche <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-meta">
+          <span><span class="check">✓</span> Gratuit</span>
+          <span><span class="check">✓</span> Fonctionne en local</span>
+          <span><span class="check">✓</span> Tu gardes le contrôle</span>
+        </div>
+      </div>
+
+      <div class="preview-shell" aria-label="Aperçu de l’interface Blox-GPT">
+        <div class="preview-topbar">
+          <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="preview-title">BLOX-GPT <span>/</span> STUDIO BRIDGE</span>
+          <span class="live-pill"><i></i> LOCAL</span>
+        </div>
+        <div class="preview-chat">
+          <div class="chat-label"><span class="avatar avatar-ai">✳</span><span>ChatGPT</span><span class="chat-time">à l’instant</span></div>
+          <div class="code-window">
+            <div class="code-header"><span>Luau</span><span>ServerScript</span></div>
+            <pre><code><span class="code-purple">local</span> part = <span class="code-blue">Instance</span>.new(<span class="code-green">"Part"</span>)
+part.Name = <span class="code-green">"AIHubPart"</span>
+part.Anchored = <span class="code-orange">true</span>
+part.Parent = workspace</code></pre>
+            <div class="code-action"><span class="send-icon">↗</span> Envoyer à Roblox</div>
+          </div>
+          <div class="connector"><span></span><i></i><span></span><small>PONT LOCAL</small><span></span><i></i><span></span></div>
+          <div class="studio-card">
+            <div class="studio-heading"><span class="studio-icon">◩</span><span>Roblox Studio</span><span class="received">CODE REÇU</span></div>
+            <div class="studio-message"><span class="studio-check">✓</span><span>Vérifie le code, puis insère-le dans <code>ServerScriptService</code>.</span></div>
+            <div class="studio-buttons"><span>Insérer dans ServerScriptService</span><span>Ignorer</span></div>
+          </div>
+        </div>
+        <div class="preview-footer"><span class="footer-pulse"></span> Ton code reste sur ton ordinateur</div>
+      </div>
+    </section>
+
+    <section class="trust-strip section-wrap" aria-label="Caractéristiques">
+      <span>UN FLUX SIMPLE, FAIT POUR CRÉER</span>
+      <div><i>⌘</i> Chrome</div>
+      <div><i>◈</i> Roblox Studio</div>
+      <div><i>⌁</i> Luau</div>
+      <div><i>◉</i> 100% local</div>
+    </section>
+
+    <section class="features section-wrap" id="features">
+      <div class="section-heading">
+        <div class="eyebrow">UN WORKFLOW PLUS FLUIDE</div>
+        <h2>Tout ce qu’il faut.<br><span class="muted-heading">Rien de superflu.</span></h2>
+        <p>Blox-GPT fait le lien entre tes idées générées et ton espace de création Roblox.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon icon-purple">↗</div>
+          <h3>Envoi en un clic</h3>
+          <p>Un bouton apparaît sous les blocs de code dans ChatGPT. Envoie le script Luau au pont local sans copier-coller.</p>
+          <span class="feature-number">01 / TRANSFERT</span>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon icon-blue">⌕</div>
+          <h3>Vérifie avant d’insérer</h3>
+          <p>Le plugin affiche le code reçu dans Roblox Studio. Tu peux le relire, l’insérer ou l’ignorer.</p>
+          <span class="feature-number">02 / CONTRÔLE</span>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon icon-green">◉</div>
+          <h3>Local et sous ton contrôle</h3>
+          <p>Le pont écoute uniquement sur ton PC. Aucun script ne démarre et aucun test ne se lance sans ton action.</p>
+          <span class="feature-number">03 / LOCAL</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="install-section" id="how-it-works">
+      <div class="section-wrap install-layout">
+        <div class="section-heading install-heading">
+          <div class="eyebrow">PRÊT EN QUELQUES MINUTES</div>
+          <h2>Configure-le<br><span class="muted-heading">une seule fois.</span></h2>
+          <p>Tout est inclus dans le téléchargement : l’extension Chrome, le pont local et le plugin Studio.</p>
+          <a class="button button-primary" href="blox-gpt.zip" download>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v9m0 0 3.5-3.5M10 11.5 6.5 8M3.5 13.5v3h13v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Télécharger le pack
+          </a>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-index">01</div>
+            <div><h3>Lance le pont local</h3><p>Décompresse l’archive et démarre <code>start-bridge.bat</code>. Laisse la fenêtre ouverte.</p></div>
+            <span class="step-state">NODE.JS</span>
+          </article>
+          <article class="step">
+            <div class="step-index">02</div>
+            <div><h3>Installe l’extension Chrome</h3><p>Ouvre <code>chrome://extensions</code>, active le mode développeur et charge le dossier <code>extension</code>.</p></div>
+            <span class="step-state">CHROME</span>
+          </article>
+          <article class="step">
+            <div class="step-index">03</div>
+            <div><h3>Ajoute le plugin à Studio</h3><p>Crée un plugin local avec <code>ChatGPTBridge.lua</code>, puis active les requêtes HTTP dans les paramètres de l’expérience.</p></div>
+            <span class="step-state">STUDIO</span>
+          </article>
+          <article class="step">
+            <div class="step-index">04</div>
+            <div><h3>Envoie, vérifie, teste</h3><p>Envoie un bloc depuis ChatGPT. Vérifie-le dans Studio, insère-le, puis lance ton test manuellement.</p></div>
+            <span class="step-state">C’EST PARTI</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="security-section section-wrap" id="security">
+      <div class="security-card">
+        <div class="security-symbol" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 5 39 11v11c0 10-6.4 17.3-15 21-8.6-3.7-15-11-15-21V11l15-6Z" stroke="currentColor" stroke-width="1.7"/><path d="m17 24 4.5 4.5L31 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="security-copy">
+          <div class="eyebrow">TU GARDES LA MAIN</div>
+          <h2>Pas d’exécution surprise.</h2>
+          <p>Blox-GPT transfère le code, mais ne l’exécute pas. Relis toujours les scripts avant de les insérer et de lancer un test dans Studio.</p>
+        </div>
+        <div class="security-points"><span><i>✓</i> Confirmation manuelle</span><span><i>✓</i> Pont limité à ton PC</span><span><i>✓</i> Aucun test automatique</span></div>
+      </div>
+    </section>
+
+    <section class="final-cta section-wrap">
+      <div class="cta-orb" aria-hidden="true"></div>
+      <div class="eyebrow">TON PROCHAIN PROJET COMMENCE ICI</div>
+      <h2>Imagine. Génère. <span class="gradient-text">Construis.</span></h2>
+      <p>Installe Blox-GPT et passe de ChatGPT à Roblox Studio en un instant.</p>
+      <a class="button button-primary" href="blox-gpt.zip" download>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v9m0 0 3.5-3.5M10 11.5 6.5 8M3.5 13.5v3h13v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Télécharger gratuitement <span aria-hidden="true">↓</span>
+      </a>
+      <span class="cta-note">Pour Chrome · Roblox Studio · Node.js</span>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap">
+    <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">✳</span><span>BLOX<span class="brand-muted">-GPT</span></span></a>
+    <span>Un petit pont entre tes idées et ton jeu.</span>
+    <a href="../README.md">Guide d’installation <span aria-hidden="true">↗</span></a>
+    <span class="copyright">© 2026 Blox-GPT</span>
+  </footer>
+</body>
+</html>

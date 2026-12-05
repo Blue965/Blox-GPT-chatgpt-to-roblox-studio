@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Blox-GPT for Roblox Studio",
+  "version": "1.1",
+  "description": "Envoie les blocs de code de ChatGPT vers Roblox Studio avec Blox-GPT.",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "http://127.0.0.1:3000/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
