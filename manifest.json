@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Blox-GPT for Roblox Studio",
-  "version": "1.1",
+  "version": "1.2",
   "description": "Envoie les blocs de code de ChatGPT vers Roblox Studio avec Blox-GPT.",
   "permissions": [
     "activeTab"

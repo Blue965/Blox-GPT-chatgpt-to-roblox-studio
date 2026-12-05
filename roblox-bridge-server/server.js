@@ -4,13 +4,15 @@ const http = require('node:http');
 const HOST = '127.0.0.1';
 const PORT = Number(process.env.PORT || 3000);
 const MAX_BODY_BYTES = 256 * 1024;
+const MAX_BATCH_ITEMS = 25;
+const MAX_PENDING_ITEMS = 50;
 const ALLOWED_ORIGIN = 'https://chatgpt.com';
 
 if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
   throw new Error('PORT doit être un numéro de port valide.');
 }
 
-let pendingItem = null;
+const pendingItems = [];
 
 function sendJson(res, statusCode, data) {
   res.writeHead(statusCode, {
@@ -37,7 +39,7 @@ function readJsonBody(req, res, callback) {
 
   req.on('end', () => {
     if (tooLarge) {
-      sendJson(res, 413, { error: 'Le bloc de code dépasse la taille maximale.' });
+      sendJson(res, 413, { error: 'La sélection dépasse la taille maximale.' });
       return;
     }
 
@@ -70,7 +72,7 @@ const server = http.createServer((req, res) => {
   }
 
   if (req.method === 'GET' && req.url === '/health') {
-    sendJson(res, 200, { status: 'ok', pending: pendingItem !== null });
+    sendJson(res, 200, { status: 'ok', pending: pendingItems.length > 0, pendingCount: pendingItems.length });
     return;
   }
 
@@ -81,29 +83,49 @@ const server = http.createServer((req, res) => {
     }
 
     readJsonBody(req, res, data => {
-      if (typeof data.code !== 'string' || data.code.trim().length === 0) {
-        sendJson(res, 400, { error: 'Aucun code Luau valide reçu.' });
+      if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        sendJson(res, 400, { error: 'Objet JSON invalide.' });
         return;
       }
 
-      if (pendingItem) {
-        sendJson(res, 409, { error: 'Un bloc attend déjà d’être traité dans Roblox Studio.' });
+      const requestedItems = Array.isArray(data.items) ? data.items : [{ code: data.code }];
+      if (requestedItems.length === 0 || requestedItems.length > MAX_BATCH_ITEMS) {
+        sendJson(res, 400, { error: `Sélectionne entre 1 et ${MAX_BATCH_ITEMS} blocs de code.` });
         return;
       }
 
-      pendingItem = {
+      if (requestedItems.some(item => (
+        !item
+        || typeof item.code !== 'string'
+        || item.code.trim().length === 0
+      ))) {
+        sendJson(res, 400, { error: 'Chaque bloc doit contenir du code Luau.' });
+        return;
+      }
+
+      if (pendingItems.length + requestedItems.length > MAX_PENDING_ITEMS) {
+        sendJson(res, 429, { error: 'La file Studio est pleine. Traite les blocs en attente avant d’en ajouter.' });
+        return;
+      }
+
+      const queuedItems = requestedItems.map(item => ({
         id: crypto.randomBytes(8).toString('hex'),
-        code: data.code
-      };
+        code: item.code
+      }));
+      pendingItems.push(...queuedItems);
 
-      console.log(`[${new Date().toLocaleTimeString()}] Bloc Luau reçu (${pendingItem.id}).`);
-      sendJson(res, 200, { status: 'queued', id: pendingItem.id });
+      console.log(`[${new Date().toLocaleTimeString()}] ${queuedItems.length} bloc(s) Luau ajouté(s) à la file.`);
+      sendJson(res, 200, {
+        status: 'queued',
+        count: queuedItems.length,
+        ids: queuedItems.map(item => item.id)
+      });
     });
     return;
   }
 
   if (req.method === 'GET' && req.url === '/get') {
-    sendJson(res, 200, pendingItem || { id: null, code: null });
+    sendJson(res, 200, pendingItems[0] || { id: null, code: null });
     return;
   }
 
@@ -114,12 +136,12 @@ const server = http.createServer((req, res) => {
     }
 
     readJsonBody(req, res, data => {
-      if (!pendingItem || data.id !== pendingItem.id) {
+      if (!data || typeof data.id !== 'string' || !pendingItems[0] || data.id !== pendingItems[0].id) {
         sendJson(res, 409, { error: 'Le bloc en attente a changé ou a déjà été traité.' });
         return;
       }
 
-      pendingItem = null;
+      pendingItems.shift();
       sendJson(res, 200, { status: 'acknowledged' });
     });
     return;
